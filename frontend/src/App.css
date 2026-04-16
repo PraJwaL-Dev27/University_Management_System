@@ -5,8 +5,29 @@
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+
   background: linear-gradient(135deg, #667eea, #764ba2);
+}
+@media (max-width: 480px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .auth-header h1 {
+    font-size: 18px;
+  }
+
+  .uni-icon {
+    font-size: 28px;
+  }
 }
 
 /* ========================= */
@@ -17,13 +38,19 @@ body {
 /* 🔹 FORM PAGES (LOGIN/REGISTER) */
 /* ========================= */
 
+/* 🔥 RESPONSIVE AUTH CONTAINER */
+
 .container {
-  width: 500px;
-  margin: 90px auto;
-  padding: 35px;
-  background: rgba(255,255,255,0.97);
-  border-radius: 16px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  width: 100%;
+  max-width: 400px;   /* desktop limit */
+  margin: auto;
+
+  padding: 25px 20px;
+
+  background: white;
+  border-radius: 12px;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
 }
 
 /* Heading */
@@ -34,13 +61,15 @@ h2 {
 }
 
 /* Inputs */
-input, select {
+input {
   width: 100%;
-  padding: 16px;       /* 🔥 bigger */
-  margin: 12px 0;
-  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+
+  border-radius: 6px;
   border: 1px solid #ccc;
-  font-size: 16px;     /* 🔥 bigger text */
+
+  font-size: 14px;
 }
 
 /* Placeholder */
@@ -52,13 +81,16 @@ input::placeholder {
 /* Button */
 .primary {
   width: 100%;
-  padding: 14px;
-  font-size: 17px;     /* 🔥 bigger */
-  font-weight: 600;
+  padding: 10px;
+
+  border-radius: 6px;
+  border: none;
+
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
-  border-radius: 10px;
-  margin-top: 10px;
+
+  font-size: 15px;
+  cursor: pointer;
 }
 
 /* Link text */
@@ -501,4 +533,34 @@ a {
   100% {
     left: 100%;
   }
+}
+/* 🔥 FIX DROPDOWN (SELECT) */
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+
+  border-radius: 6px;
+  border: 1px solid #ccc;
+
+  font-size: 14px;
+  background: white;
+
+  cursor: pointer;
+}
+
+/* Focus effect */
+select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='%23667eea' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
 }
